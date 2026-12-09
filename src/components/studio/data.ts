@@ -169,6 +169,8 @@ export const rooms: Room[] = [
     projects: [
       {
         title: "Chunky",
+        shot: "/projects/chunky.jpg",
+        inside: { shot: "/projects/chunky-heal.jpg" },
         kicker: "Team of 4 · peer-to-peer cloud storage · I owned routing & self-repair",
         body: "Peer-to-peer cloud storage across the laptops you already have: every piece kept as 3 copies on 3 laptops, healing itself when one dies, with no central server. In a team of four, I built how data is placed, moved and repaired, plus the user API and the dashboard.",
         points: [

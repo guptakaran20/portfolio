@@ -15,11 +15,14 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div>
-          <p className="eyebrow rise" style={{ "--d": 0 } as React.CSSProperties}>
-            {profile.role} · {profile.org}
-            <br />
-            {profile.also.role} · {profile.also.org}
-          </p>
+          <div className="eyebrow-stack rise" style={{ "--d": 0 } as React.CSSProperties}>
+            <p className="eyebrow">
+              {profile.role} · {profile.org}
+            </p>
+            <p className="eyebrow">
+              {profile.also.role} · {profile.also.org}
+            </p>
+          </div>
           <h1 className="display">
             <span className="sr-only">Hi, I&apos;m Karan Gupta. I build {flipWords.join(", ")}.</span>
             <span aria-hidden="true" className="rise" style={{ "--d": 1, display: "block" } as React.CSSProperties}>
