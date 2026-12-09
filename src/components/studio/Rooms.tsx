@@ -450,6 +450,7 @@ type Card = {
   list?: string[];
   tags: string[];
   live?: string;
+  liveLabel?: string;
   code?: string;
   phone?: boolean; // shown on a phone instead of a desktop monitor
   screen: React.ReactNode;
@@ -491,7 +492,7 @@ function cardsFor(room: Room): Card[] {
     // a real screenshot of the live site when there is one; it scrolls itself on the screen
     const shot = p.phone ?? p.shot;
     const screen = shot ? <Page src={shot} title={p.title} /> : PREVIEWS[p.title] ?? <ProjectPreview title={p.title} />;
-    const where = [p.live && "Live", p.code && "Open source"].filter(Boolean).join(" · ");
+    const where = [p.live && (p.liveLabel ? "Demo" : "Live"), p.code && "Open source"].filter(Boolean).join(" · ");
     const main: Card = {
       meta: rest.length ? first : where || room.title,
       title: p.title,
@@ -499,6 +500,7 @@ function cardsFor(room: Room): Card[] {
       desc: p.body,
       tags: p.tech.slice(0, 6),
       live: p.live,
+      liveLabel: p.liveLabel,
       code: p.code,
       phone: !!p.phone,
       screen,
@@ -724,7 +726,7 @@ function RoomView({
                     <div className="card-links">
                       {c.live && (
                         <a className="live" href={c.live} target="_blank" rel="noopener noreferrer">
-                          Visit live site
+                          {c.liveLabel ?? "Visit live site"}
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M7 17 17 7M8 7h9v9" />
                           </svg>

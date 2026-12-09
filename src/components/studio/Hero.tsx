@@ -17,6 +17,8 @@ export function Hero() {
         <div>
           <p className="eyebrow rise" style={{ "--d": 0 } as React.CSSProperties}>
             {profile.role} · {profile.org}
+            <br />
+            {profile.also.role} · {profile.also.org}
           </p>
           <h1 className="display">
             <span className="sr-only">Hi, I&apos;m Karan Gupta. I build {flipWords.join(", ")}.</span>

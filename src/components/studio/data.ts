@@ -5,6 +5,7 @@ export const profile = {
   name: "Karan Gupta",
   role: "Full Stack Developer & App Lead",
   org: "XCEED, NIT Jalandhar",
+  also: { role: "Website Developer Intern", org: "CollabAdda" },
   place: "Jalandhar, India",
   timeZone: "Asia/Kolkata",
   email: "guptakaran0720@gmail.com",
@@ -28,6 +29,7 @@ export type Project = {
   impact?: { metric: string; label: string }[];
   tech: string[];
   live?: string;
+  liveLabel?: string; // link text when `live` isn't a live site, e.g. a demo video
   code?: string;
   shot?: string; // a full-page screenshot of the live site, scrolled on a monitor
   phone?: string; // a phone-width screenshot, shown on a phone instead
@@ -67,16 +69,19 @@ export const rooms: Room[] = [
         title: "ILEED",
         shot: "/projects/ileed.jpg",
         inside: { shot: "/projects/xceed-home.jpg", phone: "/projects/xceed-app.jpg" },
-        kicker: "XCEED · 233 PRs · 219 merged · 740+ commits · Jun 2026 – now",
+        kicker: "XCEED · 316 PRs · 302 merged · 670+ commits · Jun 2026 – now",
         body: "Intelligent Learning Engagement and Entity Detection (formerly iAMS): the AI attendance platform for 1,000+ students at NIT Jalandhar.",
         points: [
-          "Integrated a FAISS vector index with the Node.js backend for live RTSP identification, running RetinaFace detection, AdaFace IR-50 embeddings and MiniFASNetV2 anti-spoofing on ONNX Runtime; fixed an index deadlock and a rebuild crash.",
+          "Integrated a FAISS vector index with the Node.js backend for live RTSP identification, running RetinaFace detection, AdaFace IR-50 embeddings and MiniFASNetV2 anti-spoofing on ONNX Runtime; fixed an OpenMP index deadlock, a FAISS IVF rebuild crash past 1,000 vectors, and an RTSP reader use-after-free that crashed the ML service at every camera switch.",
+          "Rolled out a CAFace model next to AdaFace (ONNX export, automatic re-embedding), moved RetinaFace onto the GPU, added a YOLO face detector switch and bit-identical fused GPU kernels for zoom passes, with a nightly Option Sweep that replays real classes to compare every model and detector against the baseline.",
           "Per-frame voting after DBSCAN clustering, recovering 29 students across 9 periods who were marked absent when neighbouring faces merged.",
           "Active learning that keeps only clear face crops (sharpness, head pose, detector score, runner-up margin), with automated ERP embeddings and nightly FAISS rebuilds.",
           "Split the Node.js server into an IPC-routed pool of quiz and learning workers that replaces frozen processes on its own.",
           "AI Studio: notes and quizzes from lecture transcripts and PDF/PPTX slides (up to 600 pages) with Claude and Gemini, reserving each call's worst-case cost so credit limits hold.",
           "Tracked down production bottlenecks behind 11.9s responses and an 11.3% timeout rate, and fixed an unbounded stream memory leak (heap at 91%).",
-          "One-click deploys with health checks and automatic rollback, a GPU dashboard with MIG/VRAM telemetry, uptime alerting, and fixes for broken access control and data-leak vulnerabilities.",
+          "Hardened sign-in with 15-minute access tokens and rotating refresh tokens, Google password reset, and captcha, institute-only and send caps against help-desk code abuse.",
+          "A Dev Workspace for contributors (assigned files, hosted previews, PRs, an after-deploy board), and OTA publishing moved from GitHub Actions onto the server.",
+          "One-click deploys with health checks and automatic rollback, a GPU dashboard with MIG/VRAM telemetry, uptime alerting, a MongoDB console, and fixes for broken access control and data-leak vulnerabilities.",
         ],
         impact: [
           { metric: "2.0s → 915ms", label: "ERP list load" },
@@ -117,7 +122,7 @@ export const rooms: Room[] = [
       "Delta over-the-air updates",
       "PIN, biometrics, deep links",
       "SOS alerts with live location",
-      "Push notifications & offline-first cache",
+      "Home-screen widget for every role",
     ],
     door: "#3d2c3a",
     glow: "#ffb4a2",
@@ -126,7 +131,7 @@ export const rooms: Room[] = [
         title: "XCEED Learning App",
         phone: "/projects/xceed-login.jpg",
         inside: { phone: "/projects/xceed-help-m.jpg" },
-        kicker: "App Lead · 420 commits · 14 PRs · Aug – Oct 2026",
+        kicker: "App Lead · 28 PRs · 26 merged · Aug 2026 – now",
         body: "The Android & iOS app for the AMS platform, live on Google Play and the App Store, which I lead.",
         points: [
           "Built the app from the first commit on Capacitor: PIN and biometric sign-in, deep links, and multi-account switching.",
@@ -134,6 +139,8 @@ export const rooms: Room[] = [
           "Automated web → app code sync with custom merge drivers, keeping mobile-only code behind override seams.",
           "An SOS alert that notifies every admin and shares the sender's live location every 30s, even with the app closed.",
           "Push notifications with Firebase Cloud Messaging, offline-first caching, and an iOS build with Universal Links, launched on the App Store.",
+          "An Android home-screen widget with student, faculty and admin views: today's classes by the clock, absent roll numbers and attendance trails, opening straight to the class or assignment it shows.",
+          "A quiz screen lock, account switching, a dismissable update banner, and OTA guards that refuse a release pointing phones at a local server and clean up abandoned bundles.",
         ],
         impact: [
           { metric: "21.6 → 0.41 MB", label: "per small OTA release" },
@@ -149,17 +156,37 @@ export const rooms: Room[] = [
     plaque: ["DISTRIBUTED", "SYSTEMS"],
     title: "Distributed Systems",
     tagline: "Queues, workers and real-time state",
-    intro: "Systems that keep work moving under load: queues, workers, retries and real-time state, built and deployed end to end.",
+    intro: "Systems that keep work moving under load and survive failure: peer-to-peer storage that heals itself, queues, workers, retries and real-time state.",
     checklist: [
+      "P2P storage: smart placement, self-repair",
       "DAG pipelines over Redis Streams",
       "Retries, dead-letter queue, XCLAIM recovery",
       "gRPC transport & live WebSockets",
       "Redis matchmaking & Socket.IO leaderboards",
-      "AWS EC2, Nginx, Prometheus",
     ],
     door: "#5f7461",
     glow: "#d9ffb8",
     projects: [
+      {
+        title: "Chunky",
+        kicker: "Team of 4 · peer-to-peer cloud storage · I owned routing & self-repair",
+        body: "Peer-to-peer cloud storage across the laptops you already have: every piece kept as 3 copies on 3 laptops, healing itself when one dies, with no central server. In a team of four, I built how data is placed, moved and repaired, plus the user API and the dashboard.",
+        points: [
+          "Tiered weighted rendezvous placement on distinct hosts, so copies avoid slow laptops, and ETA-ranked retrieval (RTT + size ÷ bandwidth) with hedged reads to the next holder after 2× ETA.",
+          "Streaming upload and download, delta-sync uploads that reuse unchanged chunks, and recovery of a user's files on a fresh laptop from the signed index.",
+          "Peer-driven repair with a deterministic leader and takeover, so missing copies come back even when the uploader is gone; owner-only delete across every laptop with derived tokens and tombstones.",
+          "The user API, the React dashboard, the 4-node Docker cluster, an end-to-end cluster test, and the benchmark that A/B-tests placement and retrieval against random baselines.",
+        ],
+        impact: [
+          { metric: "11.6×", label: "faster downloads than a random holder" },
+          { metric: "0% vs 21.7%", label: "copies on a slow node vs random" },
+          { metric: "0.85%", label: "of a file re-sent after a 1% edit" },
+        ],
+        tech: ["Python", "FastAPI", "React", "Docker", "pytest"],
+        live: "https://www.linkedin.com/feed/update/urn:li:activity:7523082004570234881/",
+        liveLabel: "Watch the 2-minute demo",
+        code: "https://github.com/guptakaran0720/Minimol-2026",
+      },
       {
         title: "EventFlow",
         shot: "/projects/eventflow.jpg",
@@ -253,7 +280,7 @@ export const story: Chapter[] = [
     where: "XCEED, NIT Jalandhar · intern Jun – Jul, full-time from Aug",
     points: [
       "Building the face-recognition attendance platform for 1,000+ students across 30+ cameras.",
-      "233 pull requests authored, 219 merged, 740+ commits across the Node.js backend, React client, Python ML service and mobile app.",
+      "344 pull requests authored, 328 merged, 860+ commits across the Node.js backend, React client, Python ML service and mobile app.",
     ],
     tint: "#e7a77c",
   },
@@ -263,19 +290,30 @@ export const story: Chapter[] = [
     title: "App Lead",
     where: "XCEED Learning App",
     points: [
-      "Took the Android & iOS app from its first commit to Google Play and the App Store.",
+      "Took the Android & iOS app from its first commit to Google Play and the App Store, and added a home-screen widget for every role.",
       "Cut a small over-the-air release from 21.6 MB to 0.41 MB with delta updates.",
     ],
     tint: "#c99ab4",
   },
   {
     year: "2026",
-    range: "GSSOC '26",
-    title: "Open-source contributor",
-    where: "GirlScript Summer of Code · advanced",
+    range: "NOV 2026 — NOW",
+    title: "Website Developer Intern",
+    where: "CollabAdda Pvt. Ltd · influencer marketing agency · remote",
     points: [
-      "Merged a PR that hardened auth validation and standardised API responses in a MERN leave-management system.",
-      "1,890+ GitHub contributions in the past year, with a 111-day streak, and the LeetCode 200 Days Badge 2026.",
+      "Building the agency's website as a fast, statically exported Next.js site.",
+    ],
+    tint: "#d9a36a",
+  },
+  {
+    year: "2026",
+    range: "GSSOC '26 — NOW",
+    title: "Open-source contributor",
+    where: "GirlScript Summer of Code · c2siorg/imagelab · stdlib-js",
+    points: [
+      "Merged a GSSoC PR that hardened auth validation and standardised API responses in a MERN leave-management system.",
+      "3 merged fixes to imagelab (EXIF orientation on upload and export, 16-bit to 8-bit decoding) and 3 merged refactors to stdlib.",
+      "2,730+ GitHub contributions in the past year, with a 154-day streak, and the LeetCode 200 Days Badge 2026.",
     ],
     tint: "#9fb79a",
   },
@@ -286,7 +324,7 @@ export const story: Chapter[] = [
     where: "Dr B R Ambedkar NIT Jalandhar · CGPA 8.49",
     points: [
       "Where the code moved from contest problems to production systems.",
-      "LeetCode Knight: 1870 rating, top 5.7%, 639 problems solved including 88+ Hard, best contest rank 2,171.",
+      "LeetCode Knight: 1870 rating, top 5.7%, 680+ problems solved including 100+ Hard, and a 253-day streak.",
     ],
     tint: "#9db0d6",
   },
@@ -305,12 +343,12 @@ export const story: Chapter[] = [
 
 // The split-flap board
 export const numbers = [
-  { value: "233", label: "Pull requests authored" },
-  { value: "219", label: "Merged into main" },
-  { value: "740+", label: "Commits shipped" },
+  { value: "344", label: "Pull requests authored" },
+  { value: "328", label: "Merged into main" },
+  { value: "860+", label: "Commits shipped" },
   { value: "1000+", label: "Students served" },
   { value: "1870", label: "LeetCode rating" },
-  { value: "1890+", label: "Contributions this year" },
+  { value: "2730+", label: "Contributions this year" },
 ];
 
 // The keyboard
@@ -320,5 +358,5 @@ export const toolbox: { row: string; keys: string[] }[] = [
   { row: "Backend", keys: ["Node.js", "Express", "FastAPI", "gRPC", "WebSockets", "JWT/OAuth"] },
   { row: "Data", keys: ["PostgreSQL", "MongoDB", "Redis", "MySQL", "SQLAlchemy"] },
   { row: "AI / ML", keys: ["FAISS", "ONNX Runtime", "Face Recognition", "XGBoost", "PyTorch", "Claude API", "Gemini API"] },
-  { row: "Ship it", keys: ["Capacitor", "FCM", "Docker", "Nginx", "AWS EC2", "GitHub Actions", "Prometheus", "Jest/Vitest"] },
+  { row: "Ship it", keys: ["Capacitor", "FCM", "Docker", "Nginx", "AWS EC2", "GitHub Actions", "Prometheus", "Jest/Vitest", "pytest"] },
 ];

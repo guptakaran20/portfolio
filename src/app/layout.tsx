@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Karan Gupta | Full Stack Developer & App Lead at XCEED, NIT Jalandhar",
     description:
-      "233 PRs shipped to an AI attendance platform for 1,000+ students, plus real-time systems like EventFlow and CodeArena.",
+      "344 PRs shipped to an AI attendance platform for 1,000+ students, plus distributed systems like Chunky and EventFlow and an LLM token-budget model.",
     url: "/",
     siteName: "Karan Gupta",
     type: "website",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Karan Gupta | Full Stack Developer & App Lead at XCEED, NIT Jalandhar",
     description:
-      "233 PRs shipped to an AI attendance platform for 1,000+ students, plus real-time systems like EventFlow and CodeArena.",
+      "344 PRs shipped to an AI attendance platform for 1,000+ students, plus distributed systems like Chunky and EventFlow and an LLM token-budget model.",
   },
 };
 const jsonLd = {
