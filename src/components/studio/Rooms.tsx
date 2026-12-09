@@ -689,7 +689,7 @@ function RoomView({
         </section>
         <section className="stack" aria-label="Projects">
           {cards.map((c, i) => (
-            <article key={c.title} className={`card ${i % 2 ? "flip" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+            <article key={c.title} className={`card ${i % 2 ? "flip" : ""} ${c.list ? "has-list" : ""}`} style={{ "--i": i } as React.CSSProperties}>
               <div className="card-in">
                 <div className="card-info">
                   <p className="card-meta">

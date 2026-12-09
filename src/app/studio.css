@@ -1327,6 +1327,11 @@ html.walking .to-top { opacity: 0 !important; pointer-events: none; transition: 
   .card-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; padding: 48px 52px; }
   .card.flip .card-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .card.flip .card-info { order: 2; }
+  /* the "What shipped" cards carry a list: give the words more room than the screen */
+  .card.has-list .card-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: 40px; }
+  .card.has-list.flip .card-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .card.has-list .card-list { max-width: none; gap: 8px; }
+  .card.has-list .card-list li { font-size: 14px; line-height: 1.45; }
 }
 .card-dim { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; }
 .card-meta {
