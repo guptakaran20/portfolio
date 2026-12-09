@@ -294,7 +294,7 @@ export const story: Chapter[] = [
     year: "2026",
     range: "JUN 2026 — NOW",
     title: "Full Stack Developer",
-    where: "XCEED, NIT Jalandhar · intern Jun – Jul, full-time from Aug",
+    where: "XCEED, NIT Jalandhar · Research Intern Jun – Jul, Full Stack Developer from Aug",
     points: [
       "Building the face-recognition attendance platform for 1,000+ students across 30+ cameras.",
       "344 pull requests authored, 328 merged, 860+ commits across the Node.js backend, React client, Python ML service and mobile app.",
